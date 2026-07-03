@@ -28,10 +28,24 @@ public class ArticuloServiceImpl implements ArticuloService {
     }
 
     public Articulo guardarArticulo(Articulo articulo) {
+        // Validación para evitar articulos sin nombre o con precios negativos
+        if (articulo.getNombre() == null || articulo.getNombre().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del artículo no puede estar vacío.");
+        }
+        if (articulo.getPrecio() == null || articulo.getPrecio() <= 0) {
+            throw new IllegalArgumentException("El precio del artículo debe ser mayor a 0.");
+        }
         return articuloRepository.save(articulo);
     }
 
     public Articulo actualizarArticulo(Long id, Articulo articulo) {
+        // Aplicamos las mismas validaciones al actualizar
+        if (articulo.getNombre() == null || articulo.getNombre().trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del artículo no puede estar vacío.");
+        }
+        if (articulo.getPrecio() == null || articulo.getPrecio() <= 0) {
+            throw new IllegalArgumentException("El precio del artículo debe ser mayor a 0.");
+        }
         articulo.setId(id);
         return articuloRepository.save(articulo);
     }
